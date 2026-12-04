@@ -18,7 +18,15 @@ class ApiService {
         'message': 'Gagal sambung ke pelayan. Semak sambungan internet.',
       };
 
+  /// Called when the server rejects our login token (expired, password reset,
+  /// or account deactivated). Set by the app so it can return to the login screen.
+  static void Function()? onUnauthorized;
+
   static Map<String, dynamic> _handleResponse(http.Response response) {
+    // only requests that carried a token: a wrong password at login is also 401
+    if (response.statusCode == 401 && response.request?.headers.containsKey('Authorization') == true) {
+      onUnauthorized?.call();
+    }
     try {
       return jsonDecode(response.body) as Map<String, dynamic>;
     } on FormatException {
@@ -146,6 +154,7 @@ class ApiService {
         body: {
           'email': email.trim().toLowerCase(),
           'kata_laluan': kataLaluan,
+          'platform': 'mobile',
         },
       );
     } catch (_) {
