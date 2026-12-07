@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/auth/login_screen.dart';
+import 'services/api_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/kontraktor_nav.dart';
 import 'widgets/penyelia_nav.dart';
@@ -22,13 +23,22 @@ void main() {
   );
 }
 
+final _navigator = GlobalKey<NavigatorState>();
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final themeMode = context.watch<ThemeProvider>().mode;
+    final auth = context.read<AuthProvider>();
+    ApiService.onUnauthorized = () async {
+      if (!auth.isLoggedIn) return;
+      await auth.logout();
+      _navigator.currentState?.pushNamedAndRemoveUntil('/login', (_) => false);
+    };
     return MaterialApp(
+      navigatorKey: _navigator,
       title: 'iPANTAU',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
