@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _handleLogin() async {
     FocusScope.of(context).unfocus();
     final auth = context.read<AuthProvider>();
-    final success = await auth.login(_emailController.text, _passwordController.text);
+    final success = await auth.login(_emailController.text, _passwordController.text, expectedRole: _role);
     if (!mounted || !success) return;
 
     final peranan = auth.peranan;

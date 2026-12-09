@@ -18,7 +18,10 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoggedIn => _token != null;
   String get peranan => _pengguna?['peranan'] ?? '';
 
-  Future<bool> login(String email, String kataLaluan) async {
+  /// [expectedRole] is the role the user picked on the login screen. If the
+  /// account has a different role, the login is refused before any session is
+  /// stored, so the picker can never lead into the wrong dashboard.
+  Future<bool> login(String email, String kataLaluan, {String? expectedRole}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
@@ -27,6 +30,16 @@ class AuthProvider extends ChangeNotifier {
       email: email,
       kataLaluan: kataLaluan,
     );
+
+    final actualRole = (result['pengguna'] as Map?)?['peranan'];
+    if (result['success'] == true && expectedRole != null && actualRole != expectedRole) {
+      final label = expectedRole == 'penyelia' ? 'Penyelia' : 'Kontraktor';
+      final other = expectedRole == 'penyelia' ? 'Kontraktor' : 'Penyelia';
+      _error = 'Akaun ini bukan akaun $label. Pilih peranan $other.';
+      _isLoading = false;
+      notifyListeners();
+      return false;
+    }
 
     if (result['success'] == true) {
       _token = result['token'];
