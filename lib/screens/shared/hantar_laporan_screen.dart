@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../services/api_service.dart';
+import '../../widgets/v2/kemajuan_picker.dart';
 import '../../widgets/v2/ui.dart';
 
 class HantarLaporanScreen extends StatefulWidget {
@@ -268,26 +269,8 @@ class _HantarLaporanScreenState extends State<HantarLaporanScreen> {
           ),
           if (_role != 'kontraktor') ...[
             const SizedBox(height: 16),
-            Row(children: [
-              const Expanded(child: IpFieldLabel('Kemajuan kerja')),
-              Text('$_kemajuan%', style: ipMono(context, size: 14, weight: FontWeight.w800, color: c.azure700)),
-            ]),
-            SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                activeTrackColor: c.azure500,
-                inactiveTrackColor: c.surface3,
-                thumbColor: c.azure500,
-                overlayColor: c.azure500.withValues(alpha: .12),
-              ),
-              child: Slider(
-                value: _kemajuan.toDouble(),
-                min: 0,
-                max: 100,
-                divisions: 100,
-                label: '$_kemajuan%',
-                onChanged: (v) => setState(() => _kemajuan = v.round()),
-              ),
-            ),
+            const IpFieldLabel('Kemajuan kerja'),
+            KemajuanPicker(value: _kemajuan, onChanged: (v) => setState(() => _kemajuan = v)),
           ],
           const SizedBox(height: 16),
           IpCard(
