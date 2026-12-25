@@ -56,6 +56,23 @@ jobs:
       - name: Run tests
         run: flutter test --no-pub
 
+      # With the four secrets below set, the APK is signed with your own key, so every new build
+      # installs over the previous one. Without them it is debug-signed and users must reinstall.
+      - name: Restore the release signing key (if configured)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+            printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+            echo "Signing with the release key."
+          else
+            echo "::warning::No release key configured: the APK is debug-signed."
+          fi
+
       - name: Build APK
         run: flutter build apk --release
 
