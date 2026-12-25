@@ -8,6 +8,7 @@ import 'dart:typed_data';
 Future<Uint8List?> pickImageBytesFromBrowserFileInput() async {
   final input = html.FileUploadInputElement()
     ..accept = 'image/*'
+    ..setAttribute('capture', 'environment') // phones open the camera; a desktop browser still shows a file dialog
     ..style.visibility = 'hidden';
   html.document.body!.append(input);
   try {

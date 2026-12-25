@@ -11,6 +11,7 @@ import '../../services/api_service.dart';
 import '../../widgets/v2/ui.dart';
 import 'gambar_file_pick_stub.dart'
     if (dart.library.html) 'gambar_file_pick_web.dart' as file_pick;
+import '../../utils/photo_policy.dart';
 import 'hantar_laporan_screen.dart';
 
 class _UploadedImage {
@@ -229,16 +230,9 @@ class _GambarScreenState extends State<GambarScreen> {
   }
 
   Future<void> _pickFromCamera() async {
+    assert(isEvidenceSourceAllowed(ImageSource.camera));
     final xfile =
         await _picker.pickImage(source: ImageSource.camera, imageQuality: 80);
-    if (xfile == null || !mounted) return;
-    final bytes = await xfile.readAsBytes();
-    await _uploadPickedBytes(bytes, xfile.name);
-  }
-
-  Future<void> _pickFromGallery() async {
-    final xfile =
-        await _picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
     if (xfile == null || !mounted) return;
     final bytes = await xfile.readAsBytes();
     await _uploadPickedBytes(bytes, xfile.name);
@@ -250,44 +244,8 @@ class _GambarScreenState extends State<GambarScreen> {
       await _pickFromWebFile();
       return;
     }
-    if (!mounted) return;
-    final source = await showIpSheet<ImageSource>(
-      context,
-      title: 'Tambah gambar',
-      builder: (ctx) {
-        final c = ctx.ip;
-        Widget row(String icon, String title, String sub, ImageSource s) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: IpCard(
-                pad: 14,
-                onTap: () => Navigator.pop(ctx, s),
-                child: Row(children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(color: c.azure50, borderRadius: BorderRadius.circular(13)),
-                    alignment: Alignment.center,
-                    child: IpIcon(icon, size: 21, color: c.azure700),
-                  ),
-                  const SizedBox(width: 13),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.text)),
-                      Text(sub, style: TextStyle(fontSize: 12.5, color: c.text3)),
-                    ]),
-                  ),
-                  IpIcon('chevronRight', size: 18, color: c.text3),
-                ]),
-              ),
-            );
-        return Column(children: [
-          row('camera', 'Kamera', 'Ambil gambar baharu di tapak', ImageSource.camera),
-          row('image', 'Galeri', 'Pilih gambar sedia ada', ImageSource.gallery),
-        ]);
-      },
-    );
-    if (source == ImageSource.camera) await _pickFromCamera();
-    if (source == ImageSource.gallery) await _pickFromGallery();
+    // Camera only: see lib/utils/photo_policy.dart for why the gallery is not offered.
+    await _pickFromCamera();
   }
 
   void _goNext() {
