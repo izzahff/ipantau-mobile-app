@@ -74,14 +74,8 @@ class DashHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(18, MediaQuery.paddingOf(context).top + 12, 12, 22),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const IpLogoMark(size: 34),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text.rich(TextSpan(
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, letterSpacing: -.17, color: Colors.white),
-              children: [TextSpan(text: 'i', style: TextStyle(color: c.azure400)), const TextSpan(text: 'PANTAU')],
-            )),
-          ),
+          Image.asset('assets/images/logo-white.png', height: 44, semanticLabel: 'iPantau'),
+          const Spacer(),
           const IpHeaderBell(),
         ]),
         const SizedBox(height: 14),

@@ -167,10 +167,8 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Center(
                 child: Column(
                   children: [
-                    const IpLogoMark(size: 66),
-                    const SizedBox(height: 14),
-                    const IpWordmark(size: 30),
-                    const SizedBox(height: 14),
+                    Image.asset('assets/images/logo-white.png', height: 104, semanticLabel: 'iPantau'),
+                    const SizedBox(height: 8),
                     Text('Sistem Pemantauan Tapak GPS',
                         style: ipMono(context, size: 13, color: c.onNavy2).copyWith(letterSpacing: .52)),
                   ],
