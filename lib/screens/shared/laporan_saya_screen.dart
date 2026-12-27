@@ -163,6 +163,10 @@ class _MyReportCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           IpStatusText(status, small: true),
+          if (l['perlu_dibetulkan'] == true) ...[
+            const SizedBox(width: 8),
+            IpChip('Perlu dibetulkan', small: true, tone: IpTone.crimson),
+          ],
           if (resubmit > 0) ...[
             const SizedBox(width: 8),
             IpChip('Hantar semula ×$resubmit', small: true, tone: IpTone.azure),

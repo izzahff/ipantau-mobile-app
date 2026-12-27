@@ -347,6 +347,52 @@ class DashEmpty extends StatelessWidget {
   }
 }
 
+/// Rejected reports the sender has not corrected yet (the server marks them `perlu_dibetulkan`).
+int laporanPerluDibetulkan(List<Map<String, dynamic>> laporan) =>
+    laporan.where((l) => l['perlu_dibetulkan'] == true).length;
+
+/// Banner at the top of the home screen: how many reports were rejected and wait for a correction.
+class RejectedBanner extends StatelessWidget {
+  const RejectedBanner({super.key, required this.count, required this.onTap});
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ip;
+    return Semantics(
+      button: true,
+      label: '$count laporan ditolak, perlu dibetulkan',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(IpRadius.lg),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: c.crimson50,
+            borderRadius: BorderRadius.circular(IpRadius.lg),
+            border: Border.all(color: c.crimson600.withValues(alpha: .35)),
+          ),
+          child: Row(children: [
+            IpIcon('xCircle', size: 20, color: c.crimson600),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('$count laporan ditolak',
+                    style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: c.crimson600)),
+                const SizedBox(height: 2),
+                Text('Baca sebabnya, betulkan, kemudian hantar semula.',
+                    style: TextStyle(fontSize: 12.5, height: 1.35, color: c.crimson600)),
+              ]),
+            ),
+            IpIcon('chevronRight', size: 18, color: c.crimson600),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 /// Helpers shared by both dashboards.
 String laporanTarikh(Map<String, dynamic> l) =>
     (l['submitted_at'] ?? l['created_at'] ?? l['tarikh'])?.toString() ?? '';

@@ -96,6 +96,7 @@ class _KontraktorDashboardState extends State<KontraktorDashboard> {
     final aktif = _tapakSaya.where((t) => _statusKey(t) == 'aktif').length;
     final hariIni = _laporan.where((l) => isTodayIso(laporanTarikh(l))).length;
     final terkini = _laporan.take(4).toList();
+    final ditolak = _laporan.where((l) => l['perlu_dibetulkan'] == true).toList();
 
     final cur = ci.checkedOut ? 3 : (ci.checkedIn ? 1 : 0);
     FlowState stateOf(int i) {
@@ -140,6 +141,16 @@ class _KontraktorDashboardState extends State<KontraktorDashboard> {
               if (_loading) ...[
                 LinearProgressIndicator(minHeight: 3, color: c.azure500, backgroundColor: c.surface3),
                 const SizedBox(height: 14),
+              ],
+              if (ditolak.isNotEmpty) ...[
+                RejectedBanner(
+                  count: ditolak.length,
+                  // one report: open it (it has the reason and the resubmit button); several: go to the list
+                  onTap: () => ditolak.length == 1
+                      ? _push(LaporanButiranScreen(laporan: ditolak.first, allLaporan: _laporan))
+                      : widget.onOpenTab?.call(2),
+                ),
+                const SizedBox(height: 16),
               ],
               Row(children: [
                 Expanded(child: IpStatCard(value: '$aktif', label: 'Tapak Aktif', icon: 'building', tone: IpTone.azure)),
