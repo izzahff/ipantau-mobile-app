@@ -324,6 +324,19 @@ class ApiService {
     return _get('/laporan/saya', token: token);
   }
 
+  /// Reminders and visit notices sent by MBDK to this user (latest 50, with the unread count).
+  static Future<Map<String, dynamic>> getNotifikasi(String token) async {
+    return _get('/notifikasi', token: token);
+  }
+
+  static Future<Map<String, dynamic>> tandaBacaNotifikasi(String token, int id) async {
+    return _put('/notifikasi/$id/baca', token: token);
+  }
+
+  static Future<Map<String, dynamic>> tandaSemuaBaca(String token) async {
+    return _put('/notifikasi/baca-semua', token: token);
+  }
+
   static Future<Map<String, dynamic>> getAktivitiTerkini(String token) async {
     return _get('/laporan/aktiviti-terkini', token: token);
   }

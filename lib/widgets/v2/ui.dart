@@ -2,8 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
+import '../../providers/auth_provider.dart';
+import '../../screens/shared/notifikasi_screen.dart';
+import '../../services/api_service.dart';
 import '../../theme/ip_colors.dart';
+import '../../utils/notifikasi.dart';
 import 'ip_icon.dart';
 
 export 'ip_icon.dart';
@@ -174,14 +179,60 @@ class IpIconButton extends StatelessWidget {
   }
 }
 
-class IpHeaderBell extends StatelessWidget {
+/// Bell in every header. Shows how many MBDK notices are unread and opens the list.
+class IpHeaderBell extends StatefulWidget {
   const IpHeaderBell({super.key});
   @override
-  Widget build(BuildContext context) => IpIconButton(
+  State<IpHeaderBell> createState() => _IpHeaderBellState();
+}
+
+class _IpHeaderBellState extends State<IpHeaderBell> {
+  int _belumBaca = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _muat();
+  }
+
+  // A failed or offline check leaves the badge as it was: the bell must never block a screen.
+  Future<void> _muat() async {
+    final token = context.read<AuthProvider>().token;
+    if (token == null) return;
+    final res = await ApiService.getNotifikasi(token);
+    if (!mounted || res['success'] != true) return;
+    setState(() => _belumBaca = (res['belum_baca'] as num?)?.toInt() ?? 0);
+  }
+
+  Future<void> _buka() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const NotifikasiScreen()));
+    if (mounted) _muat();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final badge = badgeNotifikasi(_belumBaca);
+    return Stack(clipBehavior: Clip.none, children: [
+      IpIconButton(
         icon: 'bell',
-        label: 'Notifikasi',
-        onTap: () => showIpToast(context, 'Tiada notifikasi baharu.', tone: IpToastTone.info),
-      );
+        label: _belumBaca > 0 ? 'Notifikasi, $_belumBaca belum dibaca' : 'Notifikasi',
+        onTap: _buka,
+      ),
+      if (badge.isNotEmpty)
+        Positioned(
+          right: 4,
+          top: 4,
+          child: IgnorePointer(
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 18),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(color: context.ip.crimson600, borderRadius: BorderRadius.circular(9), border: Border.all(color: context.ip.navy800, width: 1.5)),
+              child: Text(badge, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, height: 1.3)),
+            ),
+          ),
+        ),
+    ]);
+  }
 }
 
 /// Scaffold for pushed (full-screen) views: navy header with back arrow.
