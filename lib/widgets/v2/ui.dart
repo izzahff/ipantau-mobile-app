@@ -19,7 +19,7 @@ export '../../theme/ip_colors.dart';
    =================================================================== */
 
 TextStyle ipMono(BuildContext context, {double size = 12, FontWeight weight = FontWeight.w500, Color? color}) =>
-    GoogleFonts.jetBrainsMono(fontSize: size, fontWeight: weight, color: color ?? context.ip.text2);
+    GoogleFonts.inter(fontSize: size, fontWeight: weight, color: color ?? context.ip.text2, fontFeatures: const [FontFeature.tabularFigures()]);
 
 /* ---------- Brand ---------- */
 
@@ -57,7 +57,7 @@ class _PinPainter extends CustomPainter {
       ..cubicTo(5 * k, 16 * k, 12 * k, 22 * k, 12 * k, 22 * k)
       ..close();
     canvas.drawPath(pin, Paint()..color = const Color(0xFF16263F));
-    canvas.drawCircle(Offset(12 * k, 9.6 * k), 3.1 * k, Paint()..color = const Color(0xFF2F7BEF));
+    canvas.drawCircle(Offset(12 * k, 9.6 * k), 3.1 * k, Paint()..color = const Color(0xFF2491EB));
   }
 
   @override
@@ -71,7 +71,7 @@ class IpWordmark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = GoogleFonts.hankenGrotesk(
+    final style = GoogleFonts.inter(
       fontSize: size,
       fontWeight: FontWeight.w800,
       letterSpacing: -.02 * size,
@@ -79,7 +79,7 @@ class IpWordmark extends StatelessWidget {
       color: light ? Colors.white : context.ip.text,
     );
     return Text.rich(TextSpan(style: style, children: const [
-      TextSpan(text: 'i', style: TextStyle(color: Color(0xFF2F7BEF))),
+      TextSpan(text: 'i', style: TextStyle(color: Color(0xFF2491EB))),
       TextSpan(text: 'PANTAU'),
     ]));
   }

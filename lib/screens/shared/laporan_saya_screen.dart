@@ -119,7 +119,7 @@ class _LaporanSayaScreenState extends State<LaporanSayaScreen> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [BoxShadow(color: const Color(0xFF14223C).withValues(alpha: .22), blurRadius: 20, offset: const Offset(0, 8))],
+                boxShadow: [BoxShadow(color: const Color(0xFF1B2559).withValues(alpha: .22), blurRadius: 20, offset: const Offset(0, 8))],
               ),
               child: Material(
                 color: c.azure500,

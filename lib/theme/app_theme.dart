@@ -8,24 +8,24 @@ import 'ip_colors.dart';
 /// adds [light] / [dark] ThemeData builders that carry [IpColors].
 class AppTheme {
   // Legacy names, v2 light values
-  static const Color navy = Color(0xFF1B2F50); // navy-800
-  static const Color navyLight = Color(0xFF2F7BEF); // azure-500
-  static const Color gold = Color(0xFF2F7BEF); // v1 accent is now azure
-  static const Color goldLight = Color(0xFFE2ECFE); // azure-100
+  static const Color navy = Color(0xFF1B2559); // navy-800 (same navy as the web)
+  static const Color navyLight = Color(0xFF2491EB); // azure-500
+  static const Color gold = Color(0xFF2491EB); // v1 accent is now azure
+  static const Color goldLight = Color(0xFFD9ECFC); // azure-100
 
-  static const Color success = Color(0xFF0F9D63);
-  static const Color successLight = Color(0xFFE4F6EE);
-  static const Color error = Color(0xFFDB2B41);
-  static const Color errorLight = Color(0xFFFDEBED);
-  static const Color warning = Color(0xFF9A6710);
-  static const Color warningLight = Color(0xFFFCF2DC);
+  static const Color success = Color(0xFF059669);
+  static const Color successLight = Color(0xFFECFDF5);
+  static const Color error = Color(0xFFDC2626);
+  static const Color errorLight = Color(0xFFFEF2F2);
+  static const Color warning = Color(0xFFB45309);
+  static const Color warningLight = Color(0xFFFFFBEB);
 
-  static const Color background = Color(0xFFEAEFF6);
+  static const Color background = Color(0xFFF1F5F9);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color border = Color(0xFFE0E7F1);
-  static const Color textPrimary = Color(0xFF15233D);
-  static const Color textSecondary = Color(0xFF5A6B86);
-  static const Color textMuted = Color(0xFF8794AA);
+  static const Color border = Color(0xFFE2E8F0);
+  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textSecondary = Color(0xFF475569);
+  static const Color textMuted = Color(0xFF64748B);
 
   // Spacing (4pt base)
   static const double xs = 4;
@@ -46,7 +46,7 @@ class AppTheme {
 
   /// Monospace style for IDs, coordinates and timestamps.
   static TextStyle mono({double size = 12, FontWeight weight = FontWeight.w500, Color? color}) =>
-      GoogleFonts.jetBrainsMono(fontSize: size, fontWeight: weight, color: color);
+      GoogleFonts.inter(fontSize: size, fontWeight: weight, color: color, fontFeatures: const [FontFeature.tabularFigures()]);
 
   static ThemeData light() => _build(IpColors.light, Brightness.light);
   static ThemeData dark() => _build(IpColors.dark, Brightness.dark);
@@ -66,7 +66,7 @@ class AppTheme {
       extensions: [c],
     );
     return base.copyWith(
-      textTheme: GoogleFonts.hankenGroteskTextTheme(base.textTheme).apply(
+      textTheme: GoogleFonts.interTextTheme(base.textTheme).apply(
         bodyColor: c.text,
         displayColor: c.text,
       ),

@@ -368,7 +368,7 @@ class _GambarScreenState extends State<GambarScreen> {
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text(_formatTimestampShort(img.capturedAt), style: ipMono(context, size: 10, color: Colors.white)),
-              Text(_gpsShort, style: ipMono(context, size: 9.5, color: const Color(0xFF9EC1FF))),
+              Text(_gpsShort, style: ipMono(context, size: 9.5, color: const Color(0xFF86C1F5))),
             ]),
           ),
         ),
@@ -418,7 +418,7 @@ class _GambarScreenState extends State<GambarScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(color: const Color(0xFF080E1A).withValues(alpha: .7), borderRadius: BorderRadius.circular(8)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const IpIcon('pin', size: 11, color: Color(0xFF5798FF)),
+                const IpIcon('pin', size: 11, color: Color(0xFF4FA6EF)),
                 const SizedBox(width: 5),
                 Text('Tera GPS auto', style: ipMono(context, size: 9.5, color: Colors.white)),
               ]),
