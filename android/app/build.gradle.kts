@@ -30,8 +30,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.ipantau"
+        // The ID Android uses to tell apps apart. Never change it after the app is handed out: a new ID is a different app.
+        // (namespace above is only the code package and stays as it is.)
+        applicationId = "com.ipantau.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
