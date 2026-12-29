@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,8 @@ import 'widgets/penyelia_nav.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Inter ships inside the app (assets/google_fonts), so the font is the same on every phone, online or not.
+  GoogleFonts.config.allowRuntimeFetching = false;
   runApp(
     MultiProvider(
       providers: [
